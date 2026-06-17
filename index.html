@@ -844,10 +844,10 @@
         }, timeout);
     }
 
-    // Spawn a wave of 3 targets at once
+    // Spawn a wave of 8 targets at once
     function spawnWave() {
         if (!gameActive || score >= totalNeeded) return;
-        var count = Math.min(3, totalNeeded - score);
+        var count = Math.min(8, totalNeeded - score);
         for (var i = 0; i < count; i++) {
             (function(delay) {
                 setTimeout(function() { spawnTarget(); }, delay * 80);
@@ -855,12 +855,12 @@
         }
     }
 
-    // Re-spawn wave periodically to keep 3 on screen
+    // Re-spawn wave periodically to keep up to 8 on screen
     setInterval(function() {
         if (!gameActive || score >= totalNeeded) return;
         var bubbles = gameArea.querySelectorAll('.game-target:not(.pop-out)');
-        if (bubbles.length < 2) {
-            var needed = Math.min(3 - bubbles.length, totalNeeded - score);
+        if (bubbles.length < 8) {
+            var needed = Math.min(8 - bubbles.length, totalNeeded - score);
             for (var i = 0; i < needed; i++) {
                 (function(delay) {
                     setTimeout(function() { spawnTarget(); }, delay * 80);
